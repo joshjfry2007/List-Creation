@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Dynamic shopping list</title>
+</head>
+
+<body>
+
+    <h1>Creating Lists Now</h1>
+
+    <form action="">
+        <label for="item">Enter the new item: </label>
+        <input type="text" name="item" id="item">
+        <label for="typee">Where do you wanna add</label>
+        <select name="type" id="typee">
+            <option value="low">Low Priority📗</option>
+            <option value="mid">Middle Priority ⬜</option>
+            <option value="high">High Priority 🍎</option>
+        </select>
+
+        <button id="addbtn">Add item</button>
+    </form>
+    <div id="boxes">
+
+        <div class="b1">
+            <h3> <span class="priority-title">Low Priority</span> (<span id="count-low">0</span>) <button id="clear-low" class="btn_priority" type="button">Clear All</button></h3>
+            <ul id="list"></ul>
+        </div>
+        <div class="b1">
+            <h3><span class="priority-title">Mid Priority</span>(<span id="count-mid">0</span>) <button id="clear-mid" class="btn_priority" type="button">Clear all</button></h3>
+            <ul id="list2"></ul>
+        </div>
+        <div class="b1">
+            <h3><span class="priority-title">High Priority</span>(<span id="count-high">0</span>) <button id="clear-high" class="btn_priority" type="button">Clear all</button></h3>
+            <ul id="list3"></ul>
+        </div>
+    </div>
+
+    <script>
+        const ulist = document.querySelector("#list");
+        const ulist2 = document.querySelector("#list2");
+        const ulist3 = document.querySelector("#list3");
+        const btn = document.querySelector("#addbtn");
+        const input = document.querySelector("input");
+
+        const priority = document.querySelector("#typee");
+
+        const countlow = document.querySelector("#count-low")
+        const countmid = document.querySelector("#count-mid")
+        const counthigh = document.querySelector("#count-high")
+
+        
+
+        function updateCount() {
+            countlow.textContent = ulist.children.length;
+            countmid.textContent = ulist2.children.length;
+            counthigh.textContent = ulist3.children.length;
+        }
+
+        function addToList(e) {
+            e.preventDefault();
+            const currInput = input.value;
+            if (currInput.trim() === "") return;
+            input.value = "";
+            const li = document.createElement("li");
+            li.classList.add("new-item");
+            const span = document.createElement("span");
+            const btn2 = document.createElement("button");
+            li.appendChild(span);
+            li.appendChild(btn2);
+            span.textContent = currInput;
+            btn2.textContent = "-";
+
+            const priority_of_list = priority.value;
+
+
+            if (priority_of_list == "low") {
+                ulist.appendChild(li);
+                updateCount();
+            }
+            if (priority_of_list == "mid") {
+                ulist2.appendChild(li);
+                updateCount();
+            }
+            if (priority_of_list == "high") {
+                ulist3.appendChild(li);
+                updateCount();
+            }
+
+            btn2.addEventListener('click', () => {
+                li.classList.add("removing");
+                li.addEventListener("transitionend",() => {
+                    li.remove();
+                    updateCount();
+                }, { once: true });
+            });
+            input.focus();
+            updateCount();
+        }
+
+        const form = document.querySelector("form")
+        form.addEventListener("submit", addToList);
+
+        document.querySelector("#clear-low").addEventListener("click", () => {
+            ulist.innerHTML = "";
+            updateCount();
+        })
+        document.querySelector("#clear-mid").addEventListener("click", () => {
+            ulist2.innerHTML = "";
+            updateCount();
+        })
+        document.querySelector("#clear-high").addEventListener("click", () => {
+            ulist3.innerHTML = "";
+            updateCount();
+        })
+
+    </script>
+</body>
+
+</html>
