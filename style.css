@@ -119,6 +119,28 @@
         color:aliceblue;
     }
 
-    #list { border-top: 3px solid #5C8BD7; }
-    #list2 { border-top: 3px solid #C087EA; }
-    #list3 { border-top: 3px solid #E5C442; }
+    #list { 
+        transition-duration: 200ms;
+        box-shadow: 2px 2px 0 0 #181825, 4px 4px 0 0 #5C8BD7;
+    }
+    #list:hover{
+        box-shadow: 3px 3px 0 0 #181825, 6px 6px 0 0 #5C8BD7;
+        
+    }
+    #list2 { 
+        transition-duration: 200ms;
+        box-shadow: 2px 2px 0 0 #181825, 4px 4px 0 0 #C087EA;
+        
+    }
+    #list2:hover{
+        box-shadow: 3px 3px 0 0 #181825, 6px 6px 0 0 #C087EA;
+    }
+
+    #list3 { 
+            box-shadow: 2px 2px 0 0 #181825, 4px 4px 0 0 #E5C442;
+        transition-duration: 200ms;
+    }
+
+    #list3:hover{
+        box-shadow: 3px 3px 0 0 #181825, 6px 6px 0 0 #E5C442;
+    }
